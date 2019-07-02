@@ -1,0 +1,1 @@
+<p align="center">Documentation for extension version <a href="https://github.com/Herdo/SSDTLifecycleExtension/releases/tag/v1.1.0">v1.1.0</a>.</p>
