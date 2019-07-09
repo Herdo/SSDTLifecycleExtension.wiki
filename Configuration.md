@@ -18,6 +18,12 @@ This page describes the possible configuration options in detail.
 
 ## Remove SQLCMD statements
 
+# Cleanup
+
+## Delete refactorlog after versioned script generation
+
+## Delete 'latest' files after versioned script
+
 # Version Management
 
 ## Version pattern
