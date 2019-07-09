@@ -37,14 +37,111 @@ C:\
 # Script Creation Options
 
 ## Build before script creation
+Whether to build or not to build the SQL database project before creating the script.
+
+When enabled, the project and the referenced database projects will be build before creating the script.  
+When disabled, the DACPAC files from the output directory will be used directly, even when those are outdated. If no DACPAC files are present, the script generation will fail.
+
+The default value for this configuration property is `true`.
 
 ## Create documentation
+Whether to create or not to create the deployment report when creating the script.
+
+When enabled, a deployment report will be generated alongside the script. It contains structured XML data for the operations that the script performs. This deployment report will be used by the version history view.  
+When disabled, no report will be generated.
+
+The default value for this configuration property is `true`.
 
 ## Comment out unnamed default constraint drops
+Whether to comment out unnamed default constraint drops in the script, or leave them in the script as they are.
+
+When enabled, the unnamed default constraint drops will be commented with `--`, stopping the script to fail due to invalid statements (see example below).  
+When disabled, the unnamed default constraint drops will be left as they are.
+
+The default value for this configuration property is `false`.
+
+> Only `Comment out unnamed default constraint drops` or `Replace unnamed default constraint drops
+` may be set to `true`, but not both!
+
+Example:
+```sql
+PRINT 'Dropping unnamed default constraint on [dbo].[Author] ...'
+
+GO
+ALTER TABLE [dbo].[Author] DROP CONSTRAINT ; -- Runtime error
+
+GO
+```
+When enabled, this will result in:
+```sql
+-- PRINT 'Dropping unnamed default constraint on [dbo].[Author] ...'
+
+-- GO
+-- ALTER TABLE [dbo].[Author] DROP CONSTRAINT ; -- No runtime error
+
+-- GO
+```
 
 ## Replace unnamed default constraint drops
+Whether to replace unnamed default constraint drops in the script, or leave them in the script as they are.
+
+When enabled, the unnamed default constraint drops will be replaced with dynamic SQL that searches for the unnamed default constraints by schema, table and column, and dynamically drops them, no matter what name they have (see example below).  
+When disabled, the unnamed default constraint drops will be left as they are.
+
+The default value for this configuration property is `false`.
+
+> Only `Comment out unnamed default constraint drops` or `Replace unnamed default constraint drops
+` may be set to `true`, but not both!
+
+Example:
+```sql
+PRINT 'Dropping unnamed default constraint on [dbo].[Author] ...'
+
+GO
+ALTER TABLE [dbo].[Author] DROP CONSTRAINT ; -- Runtime error
+
+GO
+```
+When enabled, this will result in:
+```sql
+PRINT 'Dropping unnamed default constraint on [dbo].[Author] ...';
+
+GO
+DECLARE @schema_name sysname
+DECLARE @table_name  sysname
+DECLARE @column_name sysname
+DECLARE @command     nvarchar(1000)
+
+SET @schema_name = N'dbo'
+SET @table_name = N'Author'
+SET @column_name = N'LastName'
+
+SELECT @command = 'ALTER TABLE [' + @schema_name + '].[' + @table_name + '] DROP CONSTRAINT ' + d.name
+ FROM sys.tables t
+ JOIN sys.default_constraints d ON d.parent_object_id = t.object_id
+ JOIN sys.columns c ON c.object_id = t.object_id AND c.column_id = d.parent_column_id
+WHERE t.name = @table_name
+  AND t.schema_id = schema_id(@schema_name)
+  AND c.name = column_name
+
+EXECUTE (@command)
+
+GO
+```
 
 ## Remove SQLCMD statements
+Whether to remove common SQLCMD statements from the script, or leave them in the script as they are.
+
+When enabled, the statements (from `GO` to `GO`) containing the following will be removed from the generated script:
+- `USE [$(DatabaseName)];`
+- `IF N'$(__IsSqlCmdEnabled)' NOT LIKE N'True'`
+- `:setvar __IsSqlCmdEnabled ""True""`
+- `:on error exit`
+- `:setvar DatabaseName`
+
+When disabled, the SQLCMD statements are left as they are.
+
+The default value for this configuration property is `false`.
 
 # Cleanup
 
