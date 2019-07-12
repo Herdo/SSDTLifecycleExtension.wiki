@@ -205,5 +205,23 @@ The table `[dbo].[__DacpacVersion]` is structured like this:
 # Custom Texts
 
 ## Custom header
+A custom header text that will be inserted into the generated script.
+
+When any text is specified, that text will be added at the very beginning of the generated script.
+When none is specified, no text will be inserted.
+
+Use the special keyword `{PREVIOUS_VERSION}` as a placeholder to insert the previous DACPAC version into the generated script.
+use the special keyword `{NEXT_VERSION}` as a placeholder to insert the next DACPAC version into the generated script. Note, this either insert the formatted version, or `latest`, depending on your creation mode.
+
+The default value for this configuration property is `null`.
 
 ## Custom footer
+A custom footer text that will be inserted into the generated script.
+
+When any text is specified, that text will be added at the very end of the generated script.
+When none is specified, no text will be inserted.
+
+Use the special keyword `{PREVIOUS_VERSION}` as a placeholder to insert the previous DACPAC version into the generated script.
+use the special keyword `{NEXT_VERSION}` as a placeholder to insert the next DACPAC version into the generated script. Note, this either insert the formatted version, or `latest`, depending on your creation mode.
+
+The default value for this configuration property is `null`.
