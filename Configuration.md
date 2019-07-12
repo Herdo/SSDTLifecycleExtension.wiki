@@ -146,14 +146,61 @@ The default value for this configuration property is `false`.
 # Cleanup
 
 ## Delete refactorlog after versioned script generation
+Whether to delete any refactorlog files within the project root, or leave them there as they are.
+
+When enabled, the `*.refactorlog` files in the projects root directory will be deleted when creating a versioned script.
+When disabled, the files won't be deleted.
+
+The default value for this configuration property is `false`.
 
 ## Delete 'latest' files after versioned script
+Whether to delete the contents of the `latest` artifacts directory, or leave them there as they are.
+
+When enabled, all files within the `latest` artifacts directory will be deleted when creating a versioned script.
+When disabled, the files won't be deleted.
+
+The default value for this configuration property is `true`.
 
 # Version Management
 
 ## Version pattern
+Defines the version pattern that is applied when creating versioned scripts.
+
+You have to define any valid version pattern with two to four components. A component can either be a special keyword, or a `Int32` number. The version patter will be applied to the version defined in the DACPAC.
+
+The default value for this configuration property is `{MAJOR}.{MINOR}.{BUILD}`.
+
+Examples (given the DACPAC version `4.35.1.20302`):
+- `{MAJOR}.{MINOR}` --> will create the version `4.35`.
+- `{MAJOR}.0.{BUILD}` --> will create the version `4.0.1`.
+- `{MAJOR}` --> Is not valid, because at least two components must be given.
+- `{MAJOR}.{MINOR}.0.0.0` --> Is not valid, because not more than four componnts may be given.
+- `{MAJOR}.{MINOR}.{BUILD}.{REVISION}` --> will create the version `4.35.1.20302`.
+- `{MAJOR}.{MINOR}.{BUILD}.0` --> will create the version `4.35.1.0`.
 
 ## Track DACPAC version
+Whether to track the DACPAC version using the deployment script, or leave the version information out of the deployment script.
+
+When enabled, the deployment script will contain three statements that will fill the table `[dbo].[__DacpacVersion]`.
+When disabled, the deplyoment script won't be modified to contain the DACPAC version.
+
+The default value for this configuration property is `false`.
+
+The table `[dbo].[__DacpacVersion]` is structured like this:
+```sql
+[dbo].[__DacpacVersion]
+(
+    DacpacVersionID	INT		NOT NULL	IDENTITY(1, 1),
+    DacpacName		NVARCHAR(512)	NOT NULL,
+    Major		INT		NOT NULL,
+    Minor		INT		NOT NULL,
+    Build		INT		NULL,
+    Revision		INT		NULL,
+    DeploymentStart	DATETIME2	NOT NULL,
+    DeploymentEnd	DATETIME2	NULL,
+    CONSTRAINT PK_DacpacVersion_DacpacVersionID PRIMARY KEY (DacpacVersionID)
+)
+```
 
 # Custom Texts
 
