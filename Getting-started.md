@@ -1,0 +1,7 @@
+1. Open the context menu of your SQL database project, and locate the `SSDT Lifecycle Extension` menu entry:  <a href="https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/context-menu.png">![](https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/context-menu.png)</a>
+2. Open the `Configuration...` window and configure the extension to your needs:  
+<a href="https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/default-configuration-window.png">![](https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/default-configuration-window.png)</a>
+3. Open the `Start Script Creation...` window to scaffold your base version:  
+<a href="https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/scaffolding-window.png">![](https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/scaffolding-window.png)</a>
+4. Start making changes to your database project. When you want to create a script, open the `Start Script Creation...` window to create the diff script:  
+<a href="https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/script-creation-window.png">![](https://raw.githubusercontent.com/Herdo/SSDTLifecycleExtension/master/images/script-creation-window.png)</a>
