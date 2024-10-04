@@ -35,6 +35,9 @@ C:\
 - `..\ProductionProfile.publish.xml` -->  Will use the profile located at `C:\git\MySolution\ProductionProfile.publish.xml`.
 
 ## Shared DACPAC repository path
+> **Legacy property** See below for successor.
+
+## Shared DACPAC repository paths
 The shared DACPAC repository path path defines the absolute path of the directory, where the current DACPAC will be copied to after the process of scaffolding or script generation completes.
 
 The default value for this configuration property is `null`.
